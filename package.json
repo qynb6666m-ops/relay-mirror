@@ -1,0 +1,1 @@
+{"description":"Mirror entrance for the qiuyu API relay panel (reverse proxy, no data stored here)","engines":{"node":">=18"},"main":"server.js","name":"relay-mirror","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
