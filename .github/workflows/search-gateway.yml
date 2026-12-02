@@ -1,0 +1,25 @@
+name: search-gateway image
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "search-gateway/**"
+      - ".github/workflows/search-gateway.yml"
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: search-gateway
+          push: true
+          tags: ghcr.io/qynb6666m-ops/search-gateway:latest
