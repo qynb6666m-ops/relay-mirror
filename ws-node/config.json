@@ -1,0 +1,14 @@
+{
+  "log": { "level": "warn" },
+  "inbounds": [
+    {
+      "type": "vless",
+      "tag": "vless-in",
+      "listen": "0.0.0.0",
+      "listen_port": __PORT__,
+      "users": [ { "uuid": "__UUID__", "flow": "" } ],
+      "transport": { "type": "ws", "path": "__PATH__", "max_early_data": 2048, "early_data_header_name": "Sec-WebSocket-Protocol" }
+    }
+  ],
+  "outbounds": [ { "type": "direct", "tag": "direct" } ]
+}
